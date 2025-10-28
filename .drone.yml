@@ -1,0 +1,20 @@
+kind: pipeline
+type: docker
+name: default
+
+steps:
+  - name: test
+    image: golang:1.21
+    commands:
+      - go test -v ./...
+
+  - name: publish
+    image: plugins/docker
+    settings:
+      repo: registry.lab.hisao.org/tailscale-dns-syncer
+      registry: registry.lab.hisao.org
+      # This will use the commit hash as the image tag.
+      # For a more production-ready setup, you might want to use tags
+      # or branches to control the image tag.
+      tags:
+        - ${DRONE_COMMIT_SHA:0:7}
